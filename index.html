@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BK' - Diamantes, Lágrimas e Rostos para Esquecer</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-body: #05070a;
+      --primary: #C5A059;
+      --card-bg: rgba(15, 20, 30, 0.8);
+      --text: #FFFFFF;
+      --text-muted: #7A7E85;
+      --border: rgba(197, 160, 89, 0.2);
+    }
+
+    /* --- ANIMAÇÕES --- */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes scaleIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    @keyframes slowZoom {
+      from { background-size: 110%; }
+      to { background-size: 100%; }
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg-body);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .banner {
+      width: 100%;
+      height: 500px;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.3), var(--bg-body)), 
+                  url('header.png') no-repeat center/cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      animation: slowZoom 4s ease-out forwards;
+    }
+
+    .banner h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 6vw, 3.5rem);
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      padding: 0 20px;
+      text-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      animation: fadeInUp 1.2s ease-out forwards;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+      padding: 0 20px;
+    }
+
+    /* PERFIL E REDES SOCIAIS */
+    .profile-section {
+      position: relative;
+      margin-top: -100px;
+      margin-bottom: 60px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      animation: fadeInUp 1s ease-out 0.4s both;
+    }
+
+    .profile-pic {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      border: 4px solid var(--primary);
+      object-fit: cover;
+      box-shadow: 0 15px 45px rgba(0,0,0,0.8);
+      animation: scaleIn 1s ease-out 0.2s both;
+    }
+
+    .social-icons-mini {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      margin-top: 15px;
+    }
+
+    .social-icons-mini a {
+      transition: 0.3s ease;
+      display: flex;
+      align-items: center;
+    }
+
+    .social-icons-mini svg {
+      width: 22px;
+      height: 22px;
+      fill: var(--text-muted);
+      transition: 0.3s;
+    }
+
+    .social-icons-mini a:hover svg {
+      fill: var(--primary);
+      filter: drop-shadow(0 0 8px rgba(197, 160, 89, 0.5));
+      transform: translateY(-2px);
+    }
+
+    /* TEXTO CONCEITUAL */
+    .album-description {
+      text-align: center;
+      margin-bottom: 60px;
+      font-weight: 300;
+      color: var(--text-muted);
+      animation: fadeInUp 1s ease-out 0.6s both;
+    }
+
+    .quote-box {
+      border-left: 3px solid var(--primary);
+      padding: 20px;
+      margin: 40px 0;
+      background: rgba(197, 160, 89, 0.05);
+      font-style: italic;
+      color: var(--text);
+    }
+
+    /* VÍDEO */
+    .video-section {
+      animation: fadeInUp 1s ease-out 0.8s both;
+    }
+
+    .video-container {
+      position: relative;
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.8);
+      margin-bottom: 70px;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      transition: transform 0.3s ease;
+    }
+
+    .video-container:hover { transform: scale(1.01); }
+
+    .video-cover {
+      width: 100%;
+      aspect-ratio: 16/9;
+      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://i.ytimg.com/vi/XeyqZsE0EkQ/maxresdefault.jpg') no-repeat center/cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .play-button {
+      width: 80px;
+      height: 80px;
+      background: var(--primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.3s ease;
+    }
+
+    .play-button:hover { transform: scale(1.1); background: #e0b86d; }
+
+    /* PARTICIPAÇÕES */
+    .colabs-section {
+      background: var(--card-bg);
+      padding: 40px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      margin-bottom: 80px;
+      animation: fadeInUp 1s ease-out 1s both;
+    }
+
+    .colab-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 20px;
+    }
+
+    .tag {
+      background: rgba(255,255,255,0.05);
+      padding: 10px 20px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      border: 1px solid rgba(255,255,255,0.1);
+      color: var(--primary);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .tag:hover {
+      background: var(--primary);
+      color: #000;
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(197, 160, 89, 0.3);
+    }
+
+    /* STREAMING GRID */
+    .streaming-section {
+      animation: fadeInUp 1s ease-out 1.2s both;
+    }
+
+    .streaming-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 15px;
+      margin-bottom: 80px;
+    }
+
+    .stream-link {
+      background: var(--card-bg);
+      padding: 20px;
+      border-radius: 12px;
+      text-decoration: none;
+      color: #fff;
+      text-align: center;
+      font-size: 0.8rem;
+      transition: 0.3s;
+      border: 1px solid var(--border);
+    }
+
+    .stream-link:hover {
+      background: rgba(197, 160, 89, 0.1);
+      transform: translateY(-5px);
+    }
+
+    .stream-link svg {
+      width: 24px; height: 24px;
+      fill: var(--primary);
+      margin-bottom: 8px;
+      display: block; margin-inline: auto;
+    }
+
+    h3 {
+      font-family: 'Playfair Display', serif;
+      color: var(--primary);
+      margin-bottom: 30px;
+      font-size: 1.8rem;
+      text-align: center;
+    }
+
+    footer {
+      padding: 80px 20px;
+      text-align: center;
+      background: #020305;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="banner">
+  
+  </header>
+
+  <div class="container">
+    
+    <div class="profile-section">
+      <img src="bkIcon.png" alt="BK'" class="profile-pic">
+      <div style="margin-top: 20px;">
+        <h2 style="font-size: 2.2rem; letter-spacing: -1px;">BK'</h2>
+        
+        <div class="social-icons-mini">
+          <a href="https://www.instagram.com/bkttlapa/?hl=pt-br/" target="_blank" aria-label="Instagram">
+            <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+          <a href="https://open.spotify.com/intl-pt/artist/1YOVBTvznjiDvtAj4ExHeo" target="_blank" aria-label="Spotify">
+            <svg viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.49 17.306c-.215.352-.673.465-1.026.249-2.856-1.745-6.452-2.14-10.686-1.173-.404.093-.812-.162-.905-.566-.093-.404.162-.812.566-.905 4.636-1.06 8.604-.601 11.799 1.35.353.216.465.674.252 1.026v.119zm1.464-3.255c-.271.44-.845.578-1.285.307-3.27-2.01-8.254-2.592-12.122-1.416-.494.15-1.018-.13-1.168-.624-.15-.494.13-1.018.624-1.168 4.414-1.339 9.904-.69 13.644 1.606.44.27.578.845.307 1.285v.01zm.126-3.41c-3.923-2.33-10.385-2.545-14.154-1.4c-.602.183-1.238-.166-1.421-.767-.183-.601.166-1.237.767-1.421 4.316-1.31 11.45-1.055 15.962 1.621.542.321.721 1.023.4 1.565-.321.542-1.023.72-1.565.402l.011-.01z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <section class="album-description">
+      <p>Em seu novo trabalho, Abebe Bikila explora os labirintos do desapego e da jornada pessoal. Unindo o Rap ao Pop, Samba e MPB, o projeto resgata a essência dos <strong>samples brasileiros</strong>, criando uma obra íntima e coletiva em 52 minutos de pura maestria.</p>
+      
+      <div class="quote-box">
+        “O bando não espera, se ficar o monstro te devora. Ou corre ou morre.”
+      </div>
+    </section>
+
+    <section class="video-section">
+      <h3>O Filme (Harar, Etiópia)</h3>
+      <div class="video-container" onclick="this.innerHTML = '<iframe style=\'width:100%; aspect-ratio:16/9;\' src=\'https://www.youtube.com/embed/XeyqZsE0EkQ?autoplay=1\' frameborder=\'0\' allowfullscreen></iframe>'">
+        <div class="video-cover">
+          <div class="play-button">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="black"><path d="M8 5v14l11-7z"/></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="colabs-section">
+      <h3>Participações Especiais</h3>
+      <div class="colab-tags">
+        <span class="tag" onclick="window.open('https://www.google.com/search?q=Djavan', '_blank')">Djavan</span>
+        <span class="tag" onclick="window.open('https://www.google.com/search?q=Luedji+Luna', '_blank')">Luedji Luna</span>
+        <span class="tag" onclick="window.open('https://www.google.com/search?q=Fat+Family', '_blank')">Fat Family</span>
+        <span class="tag" onclick="window.open('https://www.google.com/search?q=Pretinho+da+Serra', '_blank')">Pretinho da Serra</span>
+        <span class="tag" onclick="window.open('https://www.google.com/search?q=Luciana+Mello', '_blank')">Luciana Mello</span>
+        <span class="tag" onclick="window.open('https://www.google.com/search?q=Borges+rapper', '_blank')">Borges</span>
+        <span class="tag" onclick="window.open('https://www.google.com/search?q=Mc+Maneirinho', '_blank')">Mc Maneirinho</span>
+        <span class="tag" onclick="window.open('https://www.google.com/search?q=Evinha', '_blank')">Evinha</span>
+        <span class="tag" onclick="window.open('https://www.google.com/search?q=Melly+cantora', '_blank')">Melly</span>
+        <span class="tag" onclick="window.open('https://www.google.com/search?q=Jenni+Rocha', '_blank')">Jenni Rocha</span>
+        <span class="tag" onclick="window.open('https://www.google.com/search?q=Maui+rapper', '_blank')">Maui</span>
+        <span class="tag" onclick="window.open('https://www.google.com/search?q=Fye+Bwoii', '_blank')">Fye Bwoii</span>
+      </div>
+    </section>
+
+    <section class="streaming-section">
+      <h3>Onde Ouvir</h3>
+      <div class="streaming-grid">
+        <a href="https://open.spotify.com/album/3U8yE663zLp7M7eB8Xz2qS" target="_blank" class="stream-link">
+          <svg viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.49 17.306c-.215.352-.673.465-1.026.249-2.856-1.745-6.452-2.14-10.686-1.173-.404.093-.812-.162-.905-.566-.093-.404.162-.812.566-.905 4.636-1.06 8.604-.601 11.799 1.35.353.216.465.674.252 1.026v.119zm1.464-3.255c-.271.44-.845.578-1.285.307-3.27-2.01-8.254-2.592-12.122-1.416-.494.15-1.018-.13-1.168-.624-.15-.494.13-1.018.624-1.168 4.414-1.339 9.904-.69 13.644 1.606.44.27.578.845.307 1.285v.01zm.126-3.41c-3.923-2.33-10.385-2.545-14.154-1.4c-.602.183-1.238-.166-1.421-.767-.183-.601.166-1.237.767-1.421 4.316-1.31 11.45-1.055 15.962 1.621.542.321.721 1.023.4 1.565-.321.542-1.023.72-1.565.402l.011-.01z"/></svg>
+          Spotify
+        </a>
+        <a href="https://music.apple.com/br/album/diamantes-l%C3%A1grimas-e-rostos-para-esquecer/1792341554" target="_blank" class="stream-link">
+          <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+          Apple Music
+        </a>
+        <a href="https://www.youtube.com/playlist?list=PLpctKIN1WcW-duWKnQrSTwUPm0JSeYKBu" target="_blank" class="stream-link">
+          <svg viewBox="0 0 24 24"><path d="M21 3H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-10 12.5l-4-2.5 4-2.5v5z"/></svg>
+          YT Music
+        </a>
+      </div>
+    </section>
+<section class="tracklist-section">
+  <h3>Faixas em Destaque</h3>
+
+  <div class="track-item" onclick="playMusic(this, 'Amem_Amem.mp3', 'Amem_Amem')">
+    <span>01. Amem Amem</span>
+    <span>02:33</span>
+  </div>
+
+  <div class="track-item" onclick="playMusic(this, 'CacosDeVidro.mp3', 'CacosDeVidro')">
+    <span>02. Cacos de vidro</span>
+    <span>02:29</span>
+  </div>
+
+  <div class="track-item" onclick="playMusic(this, 'NaoAdiantaChorar.mp3', 'NaoAdiantaChorar')">
+    <span>03. Não adianta chorar</span>
+    <span>03:50</span>
+  </div>
+</section>
+
+<!-- ================= PLAYER FIXO ================= -->
+<div class="player-bar">
+  <div id="musicName">Nenhuma música tocando</div>
+  <button onclick="togglePlay()">▶</button>
+</div>
+
+<style>
+.track-item {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  padding: 15px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  cursor: pointer;
+}
+
+.track-item.active {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.player-bar {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  background: #020305;
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+}
+</style>
+
+<script>
+const audio = new Audio();
+let currentMusic = "";
+
+function playMusic(el, src, name){
+  if(currentMusic === src && !audio.paused){
+    audio.pause();
+    el.classList.remove("active");
+    return;
+  }
+
+  audio.src = src;
+  audio.play();
+  currentMusic = src;
+
+  document.querySelectorAll(".track-item").forEach(i => i.classList.remove("active"));
+  el.classList.add("active");
+
+  document.getElementById("musicName").innerText = "Tocando: " + name;
+}
+
+function togglePlay(){
+  if(audio.paused){
+    audio.play();
+  } else {
+    audio.pause();
+  }
+}
+</script>
+
+  </div>
+
+  <footer>
+    <p>Projeto Desenvolvido por <strong>Sara Vitória</strong></p>
+    <div style="margin-top: 15px;">BK' • DLRE • 2026</div>
+  </footer>
+
+</body>
+</html>
